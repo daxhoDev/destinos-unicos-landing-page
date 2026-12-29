@@ -1,24 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Destinos Únicos
 
-## Getting Started
+Website for original gifts and personalised experiences, with delivery in Havana, Cuba.
 
-First, run the development server:
+## Overview
+
+A [Next.js](https://nextjs.org) web app, bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app), with three parts:
+
+- a public site: the landing page and the gift catalog;
+- a login for administrators;
+- an admin panel to manage the catalog's products.
+
+Data and authentication are served by [Supabase](https://supabase.com); product images are hosted on [Cloudinary](https://cloudinary.com). The site's content is in Spanish.
+
+The full specification is in [docs/sdd/MAIN.md](docs/sdd/MAIN.md).
+
+## Requirements
+
+- [Node.js](https://nodejs.org)
+- [pnpm](https://pnpm.io) (the only package manager used by the project)
+
+## Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+```
+
+## Development
+
+Run the development server:
+
+```bash
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the home page by modifying `src/app/(users)/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The fonts (Poppins and Playfair Display) are loaded from [Google Fonts](https://fonts.google.com) by a CSS import in `src/styles/globals.css`.
+
+Other scripts:
+
+```bash
+pnpm build   # production build
+pnpm start   # serve the production build
+pnpm lint    # run ESLint
+```
 
 ## Learn More
 

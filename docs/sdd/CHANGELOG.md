@@ -1,0 +1,17 @@
+← Back to [MAIN](MAIN.md)
+
+# Changelog
+
+All notable changes to this project are recorded here, following the [Keep a Changelog](https://keepachangelog.com/) format. Entries hold references only (date · spec → version · task/phase · deviation ID), with no duplicated content. Rules: [AGENTS.md](../../AGENTS.md) §6.5.
+
+## [Unreleased]
+
+### Added
+
+- 2026-12-29 · SDD harness installed (sdd-harness v1.6.0, existing project) · AGENTS.md, docs/sdd/ skeleton
+- 2026-12-29 · SDD bootstrap · task chore/sdd-bootstrap
+- 2026-12-29 · CORE.md → v0.1 · task chore/sdd-bootstrap / PH-CORE-1
+- 2026-12-29 · SITE.md → v0.1 · task chore/sdd-bootstrap
+- 2026-12-29 · AUTH.md → v0.1 · task chore/sdd-bootstrap
+- 2026-12-29 · ADMIN.md → v0.1 · task chore/sdd-bootstrap
+- 2026-12-29 · CONVENTIONS.md → v0.1 · task chore/sdd-bootstrap
