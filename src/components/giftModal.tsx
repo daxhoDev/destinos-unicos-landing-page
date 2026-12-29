@@ -29,7 +29,7 @@ export default function GiftModal({ gift, onCloseModal }: Props) {
         </button>
 
         {/* Image */}
-        <div className="w-full md:w-1/2 h-64 md:h-auto md:min-h-100 relative overflow-hidden bg-linear-to-br from-brand-blue to-brand-pink">
+        <div className="w-full md:w-1/2 h-64 md:h-auto md:min-h-100 md:self-stretch relative overflow-hidden bg-linear-to-br from-brand-blue to-brand-pink">
           <Image
             src={gift.imageUrl || "/placeholder.jpg"}
             alt={gift.name}
