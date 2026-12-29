@@ -44,10 +44,10 @@ export default function Footer() {
                 <li className="flex items-center gap-2 justify-center md:justify-start">
                   <span aria-hidden="true">📞</span>
                   <a
-                    href="tel:+5353540976"
+                    href="tel:+5359573660"
                     className="text-white/70 hover:text-brand-pink-light transition-colors duration-200 no-underline"
                   >
-                    +53 53540976
+                    +53 59573660
                   </a>
                 </li>
                 <li className="flex items-center gap-2 justify-center md:justify-start">
@@ -62,8 +62,7 @@ export default function Footer() {
                 <li className="flex items-center gap-2 justify-center md:justify-start text-white/70">
                   <span aria-hidden="true">📍</span>
                   <span>
-                    Calle 250 e/ 25 y 27, No. 25A08, San Agustín, La Lisa, La
-                    Habana
+                    Calle 9 No. 17 entre 6 y 10, Ciudad Jardín, Holguín, Cuba
                   </span>
                 </li>
               </ul>

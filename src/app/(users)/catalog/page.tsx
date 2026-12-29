@@ -21,7 +21,7 @@ export default async function Catalog() {
         <a
           target="_blank"
           rel="noopener noreferrer"
-          href="https://wa.me/+5353540976?text=Hola,%20me%20gustaría%20encargar%20un%20regalo%20personalizado!"
+          href="https://wa.me/+5359573660?text=Hola,%20me%20gustaría%20encargar%20un%20regalo%20personalizado!"
           className="text-brand-pink font-semibold"
         >
           ¡Contáctanos para opciones personalizadas! 💬

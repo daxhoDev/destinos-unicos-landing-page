@@ -56,7 +56,7 @@ export default function GiftModal({ gift, onCloseModal }: Props) {
           <div className="flex justify-center items-center gap-3 flex-wrap">
             <Button className="w-full">
               <a
-                href={`https://wa.me/+5353540976?text=Hola,%20me%20interesa%20el%20regalo%20"${gift.name.replaceAll(" ", "%20")}"`}
+                href={`https://wa.me/+5359573660?text=Hola,%20me%20interesa%20el%20regalo%20"${gift.name.replaceAll(" ", "%20")}"`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
