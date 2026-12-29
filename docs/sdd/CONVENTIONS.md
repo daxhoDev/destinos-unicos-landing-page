@@ -2,7 +2,7 @@
 
 # Conventions
 
-**Version:** v0.1
+**Version:** v0.3
 
 Project-wide conventions, filled in as the user decides them.
 
@@ -23,7 +23,7 @@ English ([AGENTS.md](../../AGENTS.md) §8). The product's user-facing content (U
 - **Backend services:** Supabase (`@supabase/supabase-js`, `@supabase/ssr`) for data and authentication; Cloudinary (`cloudinary`) for product images, served from `res.cloudinary.com` (allowed as a remote image host in `next.config.ts`).
 - **UI libraries:** `keen-slider` (slider).
 - **Package manager:** pnpm only (`pnpm-lock.yaml`, `pnpm-workspace.yaml`). npm, yarn and bun are not used.
-- **Scripts (`package.json`):** `pnpm dev` (development server), `pnpm build` (production build), `pnpm start` (serve the production build), `pnpm lint` (ESLint).
+- **Scripts (`package.json`):** `pnpm dev` (development server), `pnpm build` (production build), `pnpm start` (serve the production build), `pnpm lint` (ESLint), `pnpm test` (test suite, see Testing).
 
 ## Code style
 
@@ -40,15 +40,30 @@ English ([AGENTS.md](../../AGENTS.md) §8). The product's user-facing content (U
 - `src/components/` — React components; feature subfolders `admin/`, `catalog/`, `home/`.
 - `src/lib/` — Supabase (`supabase.tsx`) and Cloudinary (`cloudinary.ts`) clients; `src/lib/queries/` holds data queries, by area (`admin/`, `auth/`, `home/`).
 - `src/proxy.ts` — request proxy that guards the `/admin` and `/auth` routes.
+- `scripts/` — development scripts; `scripts/preflight.sh` is the environment preflight script.
+- `tests/` — tests, mirroring the source path (see Testing).
 - `src/styles/globals.css` — global stylesheet; `src/types.d.ts` — shared types; `src/assets/` — images imported by components; `public/` — static files.
 
 ## Testing
 
-No test suite exists yet: there are no test files, no test runner and no `test` script. Test file locations and naming are defined here when the user decides them.
+The convention below covers the tests of the development scripts in `scripts/` only. The testing convention of the Next.js app (runner, environment, location) is decided when the first app tests are specified; whatever it is, those tests must also run through `pnpm test`.
+
+- **Runner:** Node's built-in test runner (`node:test` with `node:assert`), run with `node --test`. No test dependency is installed.
+- **Command:** `pnpm test`, defined in `package.json` as `"test": "node --test \"tests/**/*.test.mjs\""`. It is also the preflight's test command (see Environment preflight), so the preflight runs the suite in every gate and review.
+- **Location and naming:** tests live in the top-level `tests/` folder, mirroring the path of the file they test, named `<source-name>.test.mjs` (ES modules). The tests of `scripts/preflight.sh` are `tests/scripts/preflight.test.mjs`.
+- **Isolation of the preflight tests:** every test of `scripts/preflight.sh` runs the script in its own temporary folder (with its own `package.json`, or none) with a `PATH` that holds only a folder of stub executables: stub `node` and `pnpm` (either left out to simulate a missing runtime), plus links to the system tools the script itself needs (e.g. `bash`, `head`). Prepending the stub folder to the normal `PATH` is not enough, since a real `node` or `pnpm` elsewhere on the system would still be found. A stub `node` that must answer the script's `node -e` call forwards it to the real Node. The tests never run the script against the repository root or with the real `pnpm`, so the preflight's `pnpm test` never recurses into this suite. Temporary folders are removed after each test.
 
 ## Environment preflight
 
-TBD — decided by the user once the Stack is decided (see [AGENTS.md](../../AGENTS.md) §4.6): script path and name, variant(s), runtime(s), minimum version(s), test command.
+Parameters of the environment preflight script, specified in [ENV.md](ENV.md) (see [AGENTS.md](../../AGENTS.md) §4.6).
+
+- **Script:** `scripts/preflight.sh`, run from the repository root with no arguments.
+- **Variant(s):** Bash only (`preflight.sh`, Linux and macOS). There is no PowerShell variant.
+- **Runtimes and minimum versions:**
+  - Node.js (`node`): `>= 24.0.0`.
+  - pnpm (`pnpm`): `>= 12.0.0`.
+- **Test command:** `pnpm test`, run only when `package.json` defines a `test` script; otherwise check 3 is `SKIPPED`.
+- The minimum versions are recorded only here and enforced only by the preflight script; `package.json` declares no `engines` or `packageManager` field.
 
 ## Dependencies
 

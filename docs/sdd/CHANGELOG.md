@@ -15,3 +15,6 @@ All notable changes to this project are recorded here, following the [Keep a Cha
 - 2026-12-29 · AUTH.md → v0.1 · task chore/sdd-bootstrap
 - 2026-12-29 · ADMIN.md → v0.1 · task chore/sdd-bootstrap
 - 2026-12-29 · CONVENTIONS.md → v0.1 · task chore/sdd-bootstrap
+- 2026-12-29 · ENV.md → v1.0 · task chore/sdd-bootstrap / PH-ENV-1
+- 2026-12-29 · CONVENTIONS.md → v0.2 · task chore/sdd-bootstrap / PH-ENV-1
+- 2026-12-29 · CONVENTIONS.md → v0.3 · task chore/sdd-bootstrap / PH-ENV-1

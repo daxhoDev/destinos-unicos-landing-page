@@ -16,8 +16,8 @@ The full specification is in [docs/sdd/MAIN.md](docs/sdd/MAIN.md).
 
 ## Requirements
 
-- [Node.js](https://nodejs.org)
-- [pnpm](https://pnpm.io) (the only package manager used by the project)
+- [Node.js](https://nodejs.org) 24.0.0 or later
+- [pnpm](https://pnpm.io) 12.0.0 or later (the only package manager used by the project)
 
 ## Installation
 
@@ -45,7 +45,20 @@ Other scripts:
 pnpm build   # production build
 pnpm start   # serve the production build
 pnpm lint    # run ESLint
+pnpm test    # run the tests
 ```
+
+Tests use Node's built-in test runner and live in [`tests/`](tests/).
+
+### Environment check
+
+Before working on the project, check that the environment is ready (Linux or macOS, run from the repository root):
+
+```bash
+./scripts/preflight.sh
+```
+
+The script checks that Node.js and pnpm are installed and meet the minimum versions above, runs the tests, and prints a summary with the result of each check (`PASS`, `FAIL` or `SKIPPED`). It exits with code `0` only when every check passed.
 
 ## Learn More
 
