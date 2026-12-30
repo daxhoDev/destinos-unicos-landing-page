@@ -25,7 +25,7 @@ Permissions in this harness are enforced **by instructions**, with one exception
 
 ## 2. Agents
 
-There are five agents. The **Manager** is the main session (subagents cannot talk to the user directly). **Specifier**, **Implementer**, **Reviewer** and **Researcher** are subagents defined in `.claude/agents/`. All subagents inherit the main session's model and do not load `CLAUDE.md`/`AGENTS.md` automatically; each reads only what it is pointed to.
+There are five agents. The **Manager** is the main session (subagents cannot talk to the user directly). **Specifier**, **Implementer**, **Reviewer** and **Researcher** are subagents defined in `.claude/agents/`. Other files in `.claude/agents/` that belong to a third-party tool specified in the docs (§9) are not harness agents. All subagents inherit the main session's model and do not load `CLAUDE.md`/`AGENTS.md` automatically; each reads only what it is pointed to.
 
 ### 2.1 Manager (main session)
 
@@ -57,7 +57,7 @@ Full definition: [`.claude/agents/specifier.md`](.claude/agents/specifier.md).
 
 ### 2.3 Implementer — summary
 
-Reads all the documentation it is pointed to, reports anything that does not fit **before** writing code, then implements what is documented. Writes code (including test infrastructure such as runner config and dev dependencies, as specified, and the environment preflight script, §4.6). Never writes in `docs/`, never writes tests, never commits.
+Reads all the documentation it is pointed to, reports anything that does not fit **before** writing code, then implements what is documented. Writes code (including test infrastructure such as runner config and dev dependencies, as specified, and the environment preflight script, §4.6). Runs the install of a third-party tool specified in the docs, which writes in `.claude/` (§9). Never writes in `docs/`, never writes tests, never commits.
 Full definition: [`.claude/agents/implementer.md`](.claude/agents/implementer.md).
 
 ### 2.4 Reviewer — summary
@@ -445,6 +445,10 @@ Arrows, check marks, emojis, agent names and report names are fixed and in Engli
 - **`CLAUDE.md`** contains only the import of `AGENTS.md` (`@AGENTS.md`) plus one comment line stating that it holds no guidance of its own.
 - **`.claude/settings.json`** registers the git guard hook (§5) and **`.claude/hooks/sdd-git-guard.sh`** implements it. A project's own settings live in the same file, next to the hook entry.
 - Subagent files never set `tools` or `model`. They set `omitClaudeMd: true`, and their `description` states that they are used only when the Manager explicitly hands off a task in the SDD workflow.
+- **Third-party tools.** Development tools for AI agents installed in the repository are specified in `docs/sdd/TOOLING.md` (currently Impeccable: `.claude/skills/impeccable/` and the subagent files `.claude/agents/impeccable-*.md`). Their files are kept as the tool's installer generates them, never edited by hand; installing or updating a tool is always a task of its own, run by the Implementer with the documented command.
+  - Their subagent files are **not** harness agents: the format rule above does not apply to them, they are used only through their tool's skill, and they are never part of the SDD hand-offs.
+  - **Usage by effect.** A tool command that only reports (e.g. Impeccable's critique or audit) may be run by the user at any time in the main session; its findings are input for a new task, never applied directly. A command that writes files in the repository (e.g. Impeccable's polish or responsive), or whose effect is unclear, runs only inside a task, by the Implementer, once the task's specs or `sdd: false` order cover the change, and is reviewed like any other change.
+  - Where a tool's own instructions conflict with this file (e.g. running commands without asking, hiding output, running outside the sandbox), this file prevails.
 
 ---
 

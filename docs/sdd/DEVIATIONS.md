@@ -16,4 +16,10 @@ Entry template:
 - **CHANGELOG ref:** <entry reference>
 -->
 
-No deviations recorded yet.
+### DEV-001 — Impeccable config file created by hand; out-of-repo Brave integration accepted
+- **Date:** 2026-12-30
+- **Spec said:** TOOLING.md, Description ("It writes" list), REQ-TOOL-003, REQ-TOOL-004, REQ-TOOL-005, v1.0: the installer writes `.impeccable/config.json` and `.impeccable/config.local.json`; `config.json`'s other keys are kept as the installer writes them; outside the repository only the engine binary cache in `~/.impeccable/` is written.
+- **User decided:** the installer creates neither config file, so the Implementer creates `.impeccable/config.json` holding only `{"telemetry": false}`; `config.local.json` is not created and is still git-ignored in advance. The files the installer writes outside the repository (`~/.impeccable/browser/host` and the Brave native-messaging manifest `style.impeccable.browser.json`) are accepted as part of the tool, including the Brave integration.
+- **Reason:** the actual install (impeccable 4.13.22) behaves differently from what the spec expected; telemetry must stay off, and the user wants the Brave integration.
+- **Affected files:** TOOLING.md
+- **CHANGELOG ref:** Changed · 2026-12-30 · TOOLING.md → v1.1 · task chore/impeccable-setup / PH-TOOL-1 · DEV-001

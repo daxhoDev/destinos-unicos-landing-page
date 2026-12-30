@@ -18,3 +18,9 @@ All notable changes to this project are recorded here, following the [Keep a Cha
 - 2026-12-29 · ENV.md → v1.0 · task chore/sdd-bootstrap / PH-ENV-1
 - 2026-12-29 · CONVENTIONS.md → v0.2 · task chore/sdd-bootstrap / PH-ENV-1
 - 2026-12-29 · CONVENTIONS.md → v0.3 · task chore/sdd-bootstrap / PH-ENV-1
+- 2026-12-30 · TOOLING.md → v1.0 · task chore/impeccable-setup / PH-TOOL-1
+- 2026-12-30 · CONVENTIONS.md → v0.4 · task chore/impeccable-setup / PH-TOOL-1
+
+### Changed
+
+- 2026-12-30 · TOOLING.md → v1.1 · task chore/impeccable-setup / PH-TOOL-1 · DEV-001

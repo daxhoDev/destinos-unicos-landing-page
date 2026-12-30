@@ -14,7 +14,7 @@ Most of the existing behaviour is not specified yet: it is extracted into its mo
 
 | Document | Purpose | Version |
 |---|---|---|
-| [CONVENTIONS.md](CONVENTIONS.md) | Project-wide conventions (stack, style, structure, testing, dependencies) | v0.3 |
+| [CONVENTIONS.md](CONVENTIONS.md) | Project-wide conventions (stack, style, structure, testing, dependencies) | v0.4 |
 | [CHANGELOG.md](CHANGELOG.md) | Change history, references only | — |
 | [DEVIATIONS.md](DEVIATIONS.md) | Record of user decisions that contradict approved specs | — |
 | [_TEMPLATE.md](_TEMPLATE.md) | Spec module template (template, not a module) | — |
@@ -28,5 +28,6 @@ Most of the existing behaviour is not specified yet: it is extracted into its mo
 | [AUTH.md](AUTH.md) | AUTH | Admin login, Supabase session handling and route protection | v0.1 | Draft |
 | [ADMIN.md](ADMIN.md) | ADMIN | Admin panel: dashboard and product management, with image upload | v0.1 | Draft |
 | [ENV.md](ENV.md) | ENV | Environment preflight: health-check script that verifies the runtime(s), their minimum versions and the test suite before work starts | v1.0 | Approved |
+| [TOOLING.md](TOOLING.md) | TOOL | Third-party development tools for AI agents: installation, configuration and usage rules (Impeccable) | v1.1 | Approved |
 
 <!-- Modules are added as rows: | [<NAME>.md](<NAME>.md) | <CODE> | <approved purpose> | vX.Y | Draft/Approved | -->

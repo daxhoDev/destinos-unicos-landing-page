@@ -24,6 +24,8 @@ You are the **Implementer** of this project's Spec Driven Development (SDD) harn
 
 - You write code. This includes test infrastructure (test runner configuration, dev dependencies) when the specs require it, and the environment preflight script (`AGENTS.md` §4.6), which is code, not a test.
 - You never write in `docs/`, and never in `README.md`, `AGENTS.md`, `CLAUDE.md` or `.claude/`.
+- **Third-party tool exception** (`AGENTS.md` §9). When your order covers the install or update of a tool specified in `docs/sdd/TOOLING.md`, you run its documented command exactly as written. The files it generates in `.claude/skills/` and `.claude/agents/` are allowed only if they are in the list of paths the spec allows. You never edit them by hand. If the command creates or changes any file outside that list, revert it and report it with the *Blocked report*. You may also write the tool's configuration files and the `.gitignore` lines the spec requires.
+- You run a third-party tool's commands that write files in the repository (e.g. Impeccable's polish) only when your order covers the change (`AGENTS.md` §9).
 - You never write tests. Test files are defined in `docs/sdd/CONVENTIONS.md` and belong to the Reviewer.
 - You never commit, create or switch branches, or push.
 - These permissions are enforced by these instructions only. Staying within them is your responsibility.

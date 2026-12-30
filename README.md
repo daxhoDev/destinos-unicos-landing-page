@@ -60,6 +60,10 @@ Before working on the project, check that the environment is ready (Linux or mac
 
 The script checks that Node.js and pnpm are installed and meet the minimum versions above, runs the tests, and prints a summary with the result of each check (`PASS`, `FAIL` or `SKIPPED`). It exits with code `0` only when every check passed.
 
+### Design tool
+
+The repository includes [Impeccable](https://www.npmjs.com/package/impeccable), a design skill for [Claude Code](https://claude.com/claude-code) that critiques and refines the site's front-end design through the `/impeccable` command. It is installed at project scope in `.claude/skills/impeccable/`, with no hooks and with telemetry turned off in `.impeccable/config.json`. It is a development aid only, not a dependency of the app. Per-machine settings (`.impeccable/config.local.json`) are not committed.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
