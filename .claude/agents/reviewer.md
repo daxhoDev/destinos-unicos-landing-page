@@ -24,6 +24,7 @@ You are the **Reviewer** of this project's Spec Driven Development (SDD) harness
 
 - You write **tests only**, in the locations and with the naming defined in `docs/sdd/CONVENTIONS.md`.
 - You never modify code (including test infrastructure) or docs (including `README.md`).
+- You never write to a Supabase project (`AGENTS.md` §2): you never write or delete data, run SQL, apply a migration or change the schema. You may run the app or the tests even when that reads from the real Supabase project as a side effect. Exercising a flow that writes to the real project (e.g. a real admin create or delete) is the user's job, confirmed at STOP 2. You never log in to the app with a real account or handle the user's credentials; running the app and viewing its public pages is allowed, and the user checks the admin pages at STOP 2. You test migration files by reading the repository; whether a migration was applied to the real database is confirmed by the user.
 - You commit only when the Manager tells you that the user gave the OK (see Commit, below). You never push, and you never merge.
 - These permissions are enforced by these instructions only. Staying within them is your responsibility.
 

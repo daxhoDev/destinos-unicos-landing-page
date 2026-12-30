@@ -23,3 +23,11 @@ Entry template:
 - **Reason:** the actual install (impeccable 4.13.22) behaves differently from what the spec expected; telemetry must stay off, and the user wants the Brave integration.
 - **Affected files:** TOOLING.md
 - **CHANGELOG ref:** Changed · 2026-12-30 · TOOLING.md → v1.1 · task chore/impeccable-setup / PH-TOOL-1 · DEV-001
+
+### DEV-002 — Supabase CLI dropped; migrations applied by hand in the SQL editor
+- **Date:** 2026-12-30
+- **Spec said:** DATABASE.md, Description (Supabase CLI, telemetry, who runs which command, credentials), REQ-DB-001, REQ-DB-002, REQ-DB-003 (file created with `supabase migration new`; `add column` without `if not exists`), PH-DB-1, v1.0; CONVENTIONS.md v0.5 (Stack, Project structure, Testing, Database migrations, Dependencies); AGENTS.md §2 "Supabase projects", §2.3, §2.4; `implementer.md` and `reviewer.md` Permissions: migrations were created and applied with the Supabase CLI (dev dependency 3.8.0, `supabase init` folder, `db push --remote` run by the user).
+- **User decided:** nothing is downloaded or installed for migrations. A migration is a hand-written SQL file in `supabase/migrations/<YYYYMMDDHHMMSS>_<name>.sql` that the user pastes into the production project's SQL editor before running the code that needs it. Applied migrations are tracked in a table in DATABASE.md, recorded by the Specifier at the next close after the user reports them. Migrations are safe to run twice (`add column if not exists`). REQ-DB-001 and REQ-DB-002 are removed.
+- **Reason:** the user prefers an approach that needs no download or install.
+- **Affected files:** DATABASE.md, CONVENTIONS.md, MAIN.md, AGENTS.md, .claude/agents/implementer.md, .claude/agents/reviewer.md
+- **CHANGELOG ref:** Changed · 2026-12-30 · DATABASE.md → v2.0, CONVENTIONS.md → v0.6 · task feat/admin-product-crud / PH-DB-1 · DEV-002

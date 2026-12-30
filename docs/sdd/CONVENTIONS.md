@@ -2,7 +2,7 @@
 
 # Conventions
 
-**Version:** v0.4
+**Version:** v0.7
 
 Project-wide conventions, filled in as the user decides them.
 
@@ -41,17 +41,23 @@ English ([AGENTS.md](../../AGENTS.md) §8). The product's user-facing content (U
 - `src/lib/` — Supabase (`supabase.tsx`) and Cloudinary (`cloudinary.ts`) clients; `src/lib/queries/` holds data queries, by area (`admin/`, `auth/`, `home/`).
 - `src/proxy.ts` — request proxy that guards the `/admin` and `/auth` routes.
 - `scripts/` — development scripts; `scripts/preflight.sh` is the environment preflight script.
+- `supabase/migrations/` — hand-written SQL migration files (see Database migrations); `supabase/` holds nothing else.
+- `vitest.config.ts` — Vitest configuration of the app tests (see Testing).
 - `tests/` — tests, mirroring the source path (see Testing).
 - `.claude/skills/impeccable/`, `.claude/agents/impeccable-*.md`, `.impeccable/` — the Impeccable design tool, as installed (see Development tools).
 - `src/styles/globals.css` — global stylesheet; `src/types.d.ts` — shared types; `src/assets/` — images imported by components; `public/` — static files.
 
 ## Testing
 
-The convention below covers the tests of the development scripts in `scripts/` and the tooling tests (see Development tools) only. The testing convention of the Next.js app (runner, environment, location) is decided when the first app tests are specified; whatever it is, those tests must also run through `pnpm test`.
+There are two suites, both in the top-level `tests/` folder and both run by `pnpm test`:
 
-- **Runner:** Node's built-in test runner (`node:test` with `node:assert`), run with `node --test`. No test dependency is installed.
-- **Command:** `pnpm test`, defined in `package.json` as `"test": "node --test \"tests/**/*.test.mjs\""`. It is also the preflight's test command (see Environment preflight), so the preflight runs the suite in every gate and review.
-- **Location and naming:** tests live in the top-level `tests/` folder, mirroring the path of the file they test, named `<source-name>.test.mjs` (ES modules). The tests of `scripts/preflight.sh` are `tests/scripts/preflight.test.mjs`.
+- **Node suite:** the tests of the development scripts in `scripts/`, the tooling tests (see Development tools) and the database tests (see Database migrations). Runner: Node's built-in test runner (`node:test` with `node:assert`), run with `node --test`; files `*.test.mjs` (ES modules). No test dependency is installed for it.
+- **App suite:** the tests of the Next.js app (`src/`). Runner: Vitest, with React Testing Library and jsdom; files `*.test.ts` (logic, server actions; Node environment) and `*.test.tsx` (components; jsdom environment). Introduced in PH-ADMIN-2 ([ADMIN.md](ADMIN.md)).
+- **Command:** `pnpm test`, defined in `package.json` as `"test": "node --test \"tests/**/*.test.mjs\" && vitest run"` (until the app suite exists, only the `node --test` part). It is also the preflight's test command (see Environment preflight), so the preflight runs both suites in every gate and review.
+- **Location and naming:** tests live in the top-level `tests/` folder, mirroring the path of the file they test, named `<source-name>.test.mjs` (Node suite) or `<source-name>.test.ts` / `<source-name>.test.tsx` (app suite). The tests of `scripts/preflight.sh` are `tests/scripts/preflight.test.mjs`; the tests of `src/app/(admin)/admin/actions/products.ts` are `tests/app/(admin)/admin/actions/products.test.ts`; the tests of `src/components/admin/ProductCard.tsx` are `tests/components/admin/ProductCard.test.tsx`.
+- **App suite setup:** dev dependencies `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/dom`, `@testing-library/user-event` and `@testing-library/jest-dom`, plus `@vitejs/plugin-react` only if Vitest needs it to compile the TSX; installed with pnpm with caret ranges like the other dev dependencies. `vitest.config.ts` resolves the `@/*` alias to `src/`, includes only `tests/**/*.test.ts` and `tests/**/*.test.tsx` (so the `.mjs` files stay in the Node suite), and runs `.tsx` tests in jsdom. Shared test setup (e.g. the jest-dom matchers) goes in `tests/setup.ts`.
+- **App suite isolation:** app tests never contact Supabase, Cloudinary or any network service. The Supabase client (`@/lib/supabase`), the Cloudinary helpers or SDK (`@/lib/cloudinary`, `cloudinary`), the profile query (`@/lib/queries/getCurrentProfile`) and the Next.js runtime modules (`next/cache`, `next/navigation`) are replaced by Vitest mocks.
+- **Database tests:** the tests of the migration files (see Database migrations) are `tests/supabase/supabase.test.mjs`, in the Node suite. Like the tooling tests, they only read the repository (files, `package.json`, `git ls-files`); they never contact a database.
 - **Tooling tests:** the tests of a third-party development tool's installed state (see Development tools) live in `tests/tooling/<tool>.test.mjs`; the Impeccable tests are `tests/tooling/impeccable.test.mjs`. Unlike the preflight tests, they read the repository itself (files under the repository root, and `git check-ignore`), and only read: they never install, run or change the tool or any file.
 - **Isolation of the preflight tests:** every test of `scripts/preflight.sh` runs the script in its own temporary folder (with its own `package.json`, or none) with a `PATH` that holds only a folder of stub executables: stub `node` and `pnpm` (either left out to simulate a missing runtime), plus links to the system tools the script itself needs (e.g. `bash`, `head`). Prepending the stub folder to the normal `PATH` is not enough, since a real `node` or `pnpm` elsewhere on the system would still be found. A stub `node` that must answer the script's `node -e` call forwards it to the real Node. The tests never run the script against the repository root or with the real `pnpm`, so the preflight's `pnpm test` never recurses into this suite. Temporary folders are removed after each test.
 
@@ -66,6 +72,14 @@ Parameters of the environment preflight script, specified in [ENV.md](ENV.md) (s
   - pnpm (`pnpm`): `>= 12.0.0`.
 - **Test command:** `pnpm test`, run only when `package.json` defines a `test` script; otherwise check 3 is `SKIPPED`.
 - The minimum versions are recorded only here and enforced only by the preflight script; `package.json` declares no `engines` or `packageManager` field.
+
+## Database migrations
+
+The database schema and its migrations are specified in [DATABASE.md](DATABASE.md): migration files, how they are applied, the order of application and the application record.
+
+- **No migration tool:** nothing is installed for migrations (no Supabase CLI).
+- **Migration files:** `supabase/migrations/<YYYYMMDDHHMMSS>_<name>.sql` (14-digit UTC timestamp chosen by hand, snake_case name), plain SQL, safe to run twice. A migration is never edited after it has been applied to production; a later change is a new migration.
+- **Writing and applying:** the Implementer writes migration files as specified. The user applies each one by hand, pasting it into the production project's SQL editor in the Supabase dashboard, before running code that depends on it. No agent ever writes to a Supabase project: no agent writes or deletes data, runs SQL, applies a migration or changes the schema. An agent may run the app or the tests even when that reads from the real Supabase project as a side effect. Exercising a flow that writes to the real project (e.g. a real admin create or delete) is the user's job, confirmed at STOP 2. No agent ever logs in to the app with a real account or handles the user's credentials; running the app and viewing its public pages is allowed, and the user checks the admin pages at STOP 2 ([AGENTS.md](../../AGENTS.md) §2).
 
 ## Development tools
 

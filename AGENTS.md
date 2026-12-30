@@ -27,6 +27,8 @@ Permissions in this harness are enforced **by instructions**, with one exception
 
 There are five agents. The **Manager** is the main session (subagents cannot talk to the user directly). **Specifier**, **Implementer**, **Reviewer** and **Researcher** are subagents defined in `.claude/agents/`. Other files in `.claude/agents/` that belong to a third-party tool specified in the docs (§9) are not harness agents. All subagents inherit the main session's model and do not load `CLAUDE.md`/`AGENTS.md` automatically; each reads only what it is pointed to.
 
+**Supabase projects.** No agent, the Manager included, ever writes to a Supabase project: no agent writes or deletes data, runs SQL, applies a migration or changes the schema. An agent may run the app or the tests even when that reads from the real Supabase project as a side effect. Exercising a flow that writes to the real project (e.g. a real admin create or delete) is the user's job, confirmed at STOP 2. No agent ever logs in to the app with a real account or handles the user's credentials; running the app and viewing its public pages is allowed, and the user checks the admin pages at STOP 2. Database migrations are SQL files that the Implementer writes and the user applies by hand in the Supabase SQL editor (`docs/sdd/DATABASE.md`).
+
 ### 2.1 Manager (main session)
 
 - The only agent that talks to the user, and the only channel between agents.
@@ -57,12 +59,12 @@ Full definition: [`.claude/agents/specifier.md`](.claude/agents/specifier.md).
 
 ### 2.3 Implementer — summary
 
-Reads all the documentation it is pointed to, reports anything that does not fit **before** writing code, then implements what is documented. Writes code (including test infrastructure such as runner config and dev dependencies, as specified, and the environment preflight script, §4.6). Runs the install of a third-party tool specified in the docs, which writes in `.claude/` (§9). Never writes in `docs/`, never writes tests, never commits.
+Reads all the documentation it is pointed to, reports anything that does not fit **before** writing code, then implements what is documented. Writes code (including test infrastructure such as runner config and dev dependencies, as specified, and the environment preflight script, §4.6). Runs the install of a third-party tool specified in the docs, which writes in `.claude/` (§9). Writes database migration files, never applies them (§2, Supabase projects). Never writes in `docs/`, never writes tests, never commits.
 Full definition: [`.claude/agents/implementer.md`](.claude/agents/implementer.md).
 
 ### 2.4 Reviewer — summary
 
-Reviews the implementation against the docs and conventions, writes the tests (derived from acceptance criteria) and runs them, runs the environment preflight as a review step (§4.6), reports results, and commits on the task branch after the user's OK. Writes tests only; otherwise does not modify code or docs.
+Reviews the implementation against the docs and conventions, writes the tests (derived from acceptance criteria) and runs them, runs the environment preflight as a review step (§4.6), reports results, and commits on the task branch after the user's OK. Writes tests only; otherwise does not modify code or docs. Never writes to a Supabase project (§2, Supabase projects): whether a migration was applied to the real database, and whether flows that write to it work there, is confirmed by the user.
 Full definition: [`.claude/agents/reviewer.md`](.claude/agents/reviewer.md).
 
 ### 2.5 Researcher — summary
