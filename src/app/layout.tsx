@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "@/styles/globals.css";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700", "800"],
@@ -12,8 +12,7 @@ const poppins = Poppins({
 
 const DEFAULT_TITLE =
   "Destinos Únicos — Regalos y Experiencias Personalizadas en Holguín";
-const DEFAULT_DESCRIPTION =
-  "Regalos originales y experiencias personalizadas para sorprender a quienes más quieres. Envíos en Holguín, Cuba.";
+const DEFAULT_DESCRIPTION = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

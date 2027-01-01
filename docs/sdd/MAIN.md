@@ -12,7 +12,7 @@ Destinos Únicos is the website of a business offering original gifts and person
 
 | Document | Purpose | Version |
 |---|---|---|
-| [CONVENTIONS.md](CONVENTIONS.md) | Project-wide conventions (stack, style, structure, testing, dependencies) | v0.12 |
+| [CONVENTIONS.md](CONVENTIONS.md) | Project-wide conventions (stack, style, structure, testing, dependencies) | v0.13 |
 | [CHANGELOG.md](CHANGELOG.md) | Change history, references only | — |
 | [DEVIATIONS.md](DEVIATIONS.md) | Record of user decisions that contradict approved specs | — |
 | [_TEMPLATE.md](_TEMPLATE.md) | Spec module template (template, not a module) | — |

@@ -20,17 +20,28 @@ export default function ReviewCard({ review }: Props) {
         {/* Avatar with gradient border */}
         <div className="w-20 h-20 md:w-28 md:h-28 rounded-full mb-4 p-[3px] bg-gradient-to-br from-brand-blue to-brand-pink">
           <div className="w-full h-full rounded-full overflow-hidden bg-white relative">
-            {loading && <LoadingSpinner color="pink" />}
-            <Image
-              width={112}
-              height={112}
-              className={`w-full h-full object-cover transition-opacity duration-300 ${
-                loading ? "opacity-0" : "opacity-100"
-              }`}
-              src={review.imageUrl || "/placeholder.jpg"}
-              alt={`Foto de ${review.client}`}
-              onLoad={() => setLoading(false)}
-            />
+            {review.imageUrl ? (
+              <>
+                {loading && <LoadingSpinner color="pink" />}
+                <Image
+                  width={112}
+                  height={112}
+                  className={`w-full h-full object-cover transition-opacity duration-300 ${
+                    loading ? "opacity-0" : "opacity-100"
+                  }`}
+                  src={review.imageUrl}
+                  alt={`Foto de ${review.client}`}
+                  onLoad={() => setLoading(false)}
+                />
+              </>
+            ) : (
+              <div
+                className="w-full h-full bg-linear-to-br from-brand-blue to-brand-pink flex items-center justify-center text-white text-3xl md:text-4xl font-bold"
+                aria-hidden="true"
+              >
+                {review.client.charAt(0).toUpperCase()}
+              </div>
+            )}
           </div>
         </div>
 

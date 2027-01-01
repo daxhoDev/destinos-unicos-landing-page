@@ -6,15 +6,16 @@ Website for original gifts and personalised experiences, with delivery in Holgu√
 
 A [Next.js](https://nextjs.org) web app, bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app), with three parts:
 
-- a public site: the landing page and the gift catalog;
+- a public site: the landing page and the gift catalog (a missing product or review image is shown as a coloured placeholder);
 - a login for administrators;
 - an admin panel to manage the catalog's products: create them (with an image of up to 5 MB), edit them, hide them from or show them in the public catalog, and delete them permanently together with their image.
 
 Only signed-in users whose profile has the `ADMIN` role can change products.
 
 For search engines and link sharing, the site publishes:
-- a page title and description, with the public address `https://destinos-unicos.vercel.app`;
+- a title and description for each public page, with its canonical address under `https://destinos-unicos.vercel.app` (the home page and `/catalog`);
 - a social preview image, generated with code, shown when a link is shared (e.g. on WhatsApp or Facebook);
+- structured data ([schema.org](https://schema.org) JSON-LD): the business's details (address, phone, email and social profiles) on every public page, and the list of catalog products with their prices on `/catalog`;
 - `robots.txt` and `sitemap.xml`.
 
 The admin and login pages are kept out of search results.

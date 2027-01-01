@@ -8,9 +8,15 @@ import type { Gift } from "@/types";
 interface Props {
   selectedCategory?: Gift["category"];
   gifts: Gift[];
+  // Heading level of the gift names: h3 on / (under a section h2), h2 on /catalog.
+  headingLevel?: "h2" | "h3";
 }
 
-export default function GiftsList({ selectedCategory, gifts }: Props) {
+export default function GiftsList({
+  selectedCategory,
+  gifts,
+  headingLevel = "h3",
+}: Props) {
   const [selectedGift, setSelectedGift] = useState<Gift | null>(null);
 
   function handleSelectGift(gift: Gift) {
@@ -29,6 +35,7 @@ export default function GiftsList({ selectedCategory, gifts }: Props) {
           <GiftCard
             key={gift.id}
             gift={gift}
+            headingLevel={headingLevel}
             onSelectGift={() => handleSelectGift(gift)}
           />
         ))}

@@ -29,7 +29,7 @@ export default function GiftsCategorySelector({
           }`}
           onClick={() => setSelectedCategory(cat.key)}
         >
-          <span>{cat.emoji}</span>
+          <span aria-hidden="true">{cat.emoji}</span>
           {cat.label}
         </button>
       ))}

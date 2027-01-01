@@ -1,5 +1,5 @@
 import background from "@/assets/gifts-bg.webp";
-import Link from "next/link";
+import Image from "next/image";
 import Button from "@/components/button";
 
 const floatingEmojis = [
@@ -42,12 +42,25 @@ export default function HeroSection() {
     <section
       className="relative min-h-dvh pt-16 px-4 flex flex-col justify-center items-center text-center text-white overflow-hidden"
       id="hero"
-      style={{
-        backgroundImage: `linear-gradient(135deg, rgba(30, 58, 95, 0.85), rgba(59, 130, 246, 0.8) 40%, rgba(244, 114, 182, 0.8) 100%), url(${background.src})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
     >
+      {/* Background image under a gradient overlay */}
+      <Image
+        src={background}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(135deg, rgba(30, 58, 95, 0.85), rgba(59, 130, 246, 0.8) 40%, rgba(244, 114, 182, 0.8) 100%)",
+        }}
+        aria-hidden="true"
+      />
+
       {/* Floating decorative emojis */}
       {floatingEmojis.map((item, i) => (
         <span
@@ -61,7 +74,10 @@ export default function HeroSection() {
 
       {/* Content */}
       <div className="relative z-10 max-w-3xl mx-auto">
-        <span className="inline-block text-5xl md:text-6xl mb-4 animate-fade-in-up animate-wiggle">
+        <span
+          className="inline-block text-5xl md:text-6xl mb-4 animate-fade-in-up animate-wiggle"
+          aria-hidden="true"
+        >
           🎁
         </span>
         <h1 className=" text-4xl md:text-6xl lg:text-7xl font-bold mb-6 tracking-tight animate-fade-in-up-delay-1 drop-shadow-2xl ">
@@ -72,9 +88,9 @@ export default function HeroSection() {
           <span className="font-bold  ">huella en cada ocasión</span>
         </p>
         <div className="animate-fade-in-up-delay-3">
-          <a href="#gifts">
-            <Button variant="light">Descubre Nuestros Regalos ✨</Button>
-          </a>
+          <Button href="#gifts" variant="light">
+            Descubre Nuestros Regalos <span aria-hidden="true">✨</span>
+          </Button>
         </div>
       </div>
 

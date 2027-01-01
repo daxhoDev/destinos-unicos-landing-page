@@ -6,6 +6,10 @@ export const SITE_NAME = "Destinos Únicos";
 
 export const SITE_SLOGAN = "Regalos y experiencias que dejan huella";
 
+// Site-wide description (REQ-CORE-004), also used by the structured data.
+export const SITE_DESCRIPTION =
+  "Regalos originales y experiencias personalizadas para sorprender a quienes más quieres. Envíos en Holguín, Cuba.";
+
 export const BUSINESS = {
   telephone: "+5359573660",
   email: "yrd261180@gmail.com",

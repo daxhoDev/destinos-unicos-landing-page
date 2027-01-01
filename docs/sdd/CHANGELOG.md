@@ -31,6 +31,7 @@ All notable changes to this project are recorded here, following the [Keep a Cha
 - 2027-01-01 · AUTH.md → v1.1 · task feat/seo / PH-CORE-3
 - 2027-01-01 · ADMIN.md → v1.4 · task feat/seo / PH-CORE-3
 - 2027-01-01 · CORE.md v3.0 · task feat/seo / PH-CORE-3 (Done)
+- 2027-01-01 · SITE.md v1.1 · task feat/seo / PH-SITE-2 (Done)
 
 ### Changed
 
@@ -43,3 +44,4 @@ All notable changes to this project are recorded here, following the [Keep a Cha
 - 2027-01-01 · CONVENTIONS.md → v0.10 · task feat/seo / PH-CORE-3
 - 2027-01-01 · CORE.md → v2.0, SITE.md → v1.1, CONVENTIONS.md → v0.11 · task feat/seo / PH-CORE-3 · DEV-004
 - 2027-01-01 · CORE.md → v3.0, CONVENTIONS.md → v0.12 · task feat/seo / PH-CORE-3 · DEV-005
+- 2027-01-01 · CONVENTIONS.md → v0.13 · task feat/seo / PH-SITE-2

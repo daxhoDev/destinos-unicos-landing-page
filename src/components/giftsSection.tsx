@@ -1,5 +1,4 @@
 import Button from "@/components/button";
-import Link from "next/link";
 import GiftsList from "./giftsList";
 import { getPopularGifts } from "@/lib/queries/home/getPopularGifts";
 
@@ -25,9 +24,9 @@ export default async function GiftsSection() {
 
         <GiftsList gifts={popularGifts} />
 
-        <Link className="mt-12 inline-block" href="/catalog">
-          <Button>Ver catálogo completo →</Button>
-        </Link>
+        <Button href="/catalog" className="mt-12">
+          Ver catálogo completo →
+        </Button>
       </div>
 
       {/* Bottom wave */}

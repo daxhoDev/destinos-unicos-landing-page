@@ -24,7 +24,9 @@ export default function Footer() {
             {/* Brand */}
             <div className="text-center md:text-left">
               <div className="flex items-center gap-2 justify-center md:justify-start mb-3">
-                <span className="text-2xl">🎁</span>
+                <span className="text-2xl" aria-hidden="true">
+                  🎁
+                </span>
                 <span className="font-heading text-xl font-bold">
                   Destinos Únicos
                 </span>
@@ -37,9 +39,9 @@ export default function Footer() {
 
             {/* Contact */}
             <div className="text-center md:text-left">
-              <h4 className="font-heading text-lg font-bold mb-3 text-brand-pink-light">
+              <h2 className="font-heading text-lg font-bold mb-3 text-brand-pink-light">
                 Contacto
-              </h4>
+              </h2>
               <ul className="flex flex-col gap-2 text-sm list-none p-0 m-0">
                 <li className="flex items-center gap-2 justify-center md:justify-start">
                   <span aria-hidden="true">📞</span>
@@ -70,9 +72,9 @@ export default function Footer() {
 
             {/* Social */}
             <div className="text-center md:text-left">
-              <h4 className="font-heading text-lg font-bold mb-3 text-brand-pink-light">
+              <h2 className="font-heading text-lg font-bold mb-3 text-brand-pink-light">
                 Redes Sociales
-              </h4>
+              </h2>
               <div className="flex gap-3 justify-center md:justify-start">
                 <a
                   target="_blank"
@@ -130,7 +132,7 @@ export default function Footer() {
           {/* Copyright */}
           <div className="text-center text-white/40 text-xs">
             © {new Date().getFullYear()} Destinos Únicos. Todos los derechos
-            reservados. Hecho con 💝 por Dax{`'`}ho.
+            reservados. Hecho con <span aria-hidden="true">💝</span> por Dax{`'`}ho.
           </div>
         </div>
       </div>

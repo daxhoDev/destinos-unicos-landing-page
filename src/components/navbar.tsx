@@ -39,7 +39,10 @@ export default function Navbar() {
     >
       {/* Logo / Brand */}
       <Link href="/" className="flex items-center gap-2 no-underline group">
-        <span className="text-2xl group-hover:animate-wiggle transition-transform">
+        <span
+          className="text-2xl group-hover:animate-wiggle transition-transform"
+          aria-hidden="true"
+        >
           🎁
         </span>
         <span
@@ -122,11 +125,14 @@ export default function Navbar() {
 
       {/* CTA Button */}
       {pathname === "/" && (
-        <Link href="/catalog" className="hidden lg:block">
-          <Button variant={isTransparent ? "light" : undefined}>
+        <div className="hidden lg:block">
+          <Button
+            href="/catalog"
+            variant={isTransparent ? "light" : undefined}
+          >
             Ver catálogo
           </Button>
-        </Link>
+        </div>
       )}
 
       {/* Mobile Sidebar */}
@@ -143,7 +149,9 @@ export default function Navbar() {
             {/* Sidebar header */}
             <div className="bg-gradient-to-r from-brand-blue to-brand-pink p-6 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-2xl">🎁</span>
+                <span className="text-2xl" aria-hidden="true">
+                  🎁
+                </span>
                 <span className="font-heading text-xl font-bold text-white">
                   Destinos Únicos
                 </span>
@@ -174,9 +182,9 @@ export default function Navbar() {
 
             {/* Sidebar CTA */}
             <div className="mt-auto p-6 pt-0">
-              <Link href="/catalog" onClick={handleCloseSidebar}>
-                <Button>Ver catálogo</Button>
-              </Link>
+              <Button href="/catalog" onClick={handleCloseSidebar}>
+                Ver catálogo
+              </Button>
             </div>
           </nav>
         </div>

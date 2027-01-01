@@ -3,7 +3,7 @@ import { getReviews } from "@/lib/queries/home/getReviews";
 
 export default async function ReviewsSection() {
   const reviews = await getReviews();
-  if (!reviews) return null;
+  if (reviews.length === 0) return null;
 
   return (
     <section

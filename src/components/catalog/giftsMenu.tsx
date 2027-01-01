@@ -19,7 +19,11 @@ export default function GiftsMenu({ gifts }: Props) {
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
       />
-      <GiftsList selectedCategory={selectedCategory} gifts={gifts} />
+      <GiftsList
+        selectedCategory={selectedCategory}
+        gifts={gifts}
+        headingLevel="h2"
+      />
     </>
   );
 }

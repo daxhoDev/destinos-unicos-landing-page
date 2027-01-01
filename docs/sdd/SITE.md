@@ -392,7 +392,7 @@ On every public page:
 | Phase | Title | Status | REQ-IDs covered |
 |---|---|---|---|
 | PH-SITE-1 | Existing behaviour | Done | REQ-SITE-001, REQ-SITE-002, REQ-SITE-003, REQ-SITE-004, REQ-SITE-005, REQ-SITE-006, REQ-SITE-007, REQ-SITE-008, REQ-SITE-009, REQ-SITE-010, REQ-SITE-011 |
-| PH-SITE-2 | SEO: page metadata, structured data and technical audit fixes | Planned | REQ-SITE-001, REQ-SITE-002, REQ-SITE-003, REQ-SITE-004, REQ-SITE-005, REQ-SITE-006, REQ-SITE-007, REQ-SITE-008, REQ-SITE-009, REQ-SITE-010, REQ-SITE-011, REQ-SITE-012, REQ-SITE-013, REQ-SITE-014, REQ-SITE-015 |
+| PH-SITE-2 | SEO: page metadata, structured data and technical audit fixes | Done | REQ-SITE-001, REQ-SITE-002, REQ-SITE-003, REQ-SITE-004, REQ-SITE-005, REQ-SITE-006, REQ-SITE-007, REQ-SITE-008, REQ-SITE-009, REQ-SITE-010, REQ-SITE-011, REQ-SITE-012, REQ-SITE-013, REQ-SITE-014, REQ-SITE-015 |
 
 PH-SITE-1 records the behaviour of the existing code (AGENTS.md §10.4). The requirements above describe the target state. PH-SITE-2 adds REQ-SITE-012 to REQ-SITE-015 and makes these changes to the existing behaviour:
 - the public layout renders the business JSON-LD (001);

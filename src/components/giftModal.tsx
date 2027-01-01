@@ -30,18 +30,28 @@ export default function GiftModal({ gift, onCloseModal }: Props) {
 
         {/* Image */}
         <div className="w-full md:w-1/2 h-64 md:h-auto md:min-h-100 md:self-stretch relative overflow-hidden bg-linear-to-br from-brand-blue to-brand-pink">
-          <Image
-            src={gift.imageUrl || "/placeholder.jpg"}
-            alt={gift.name}
-            className="w-full h-full object-cover"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
+          {gift.imageUrl ? (
+            <Image
+              src={gift.imageUrl}
+              alt={gift.name}
+              className="w-full h-full object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-7xl" aria-hidden="true">
+                🎁
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Details */}
         <div className="flex-1 flex flex-col justify-center items-center p-8 md:p-10">
-          <span className="text-3xl mb-2">🎁</span>
+          <span className="text-3xl mb-2" aria-hidden="true">
+            🎁
+          </span>
           <h3 className="font-heading text-brand-blue-dark text-2xl md:text-3xl font-bold mb-2">
             {gift.name}
           </h3>
@@ -54,14 +64,11 @@ export default function GiftModal({ gift, onCloseModal }: Props) {
             {gift.description}
           </p>
           <div className="flex justify-center items-center gap-3 flex-wrap">
-            <Button className="w-full">
-              <a
-                href={`https://wa.me/+5359573660?text=Hola,%20me%20interesa%20el%20regalo%20"${gift.name.replaceAll(" ", "%20")}"`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Consultar 💬
-              </a>
+            <Button
+              href={`https://wa.me/+5359573660?text=Hola,%20me%20interesa%20el%20regalo%20"${gift.name.replaceAll(" ", "%20")}"`}
+              className="w-full"
+            >
+              Consultar <span aria-hidden="true">💬</span>
             </Button>
             <button
               className="w-full px-6 py-2.5 rounded-full font-semibold text-brand-blue-dark/60 bg-transparent border-2 border-gray-200 hover:border-brand-pink hover:text-brand-pink transition-all duration-200 cursor-pointer"

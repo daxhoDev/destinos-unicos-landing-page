@@ -2,7 +2,7 @@
 
 # Conventions
 
-**Version:** v0.12
+**Version:** v0.13
 
 Project-wide conventions, filled in as the user decides them.
 
@@ -40,7 +40,7 @@ English ([AGENTS.md](../../AGENTS.md) §8). The product's user-facing content (U
   - `src/app/(auth)/` — login (`/auth/login`).
   - `src/app/(admin)/` — admin panel (`/admin`), with its server actions in `src/app/(admin)/admin/actions/`.
 - `src/components/` — React components; feature subfolders `admin/`, `catalog/`, `home/`.
-- `src/lib/` — Supabase (`supabase.tsx`) and Cloudinary (`cloudinary.ts`) clients, and the site constants (`site.ts`: site URL, name and business details); `src/lib/queries/` holds data queries, by area (`admin/`, `auth/`, `home/`).
+- `src/lib/` — Supabase (`supabase.tsx`) and Cloudinary (`cloudinary.ts`) clients, the site constants (`site.ts`: site URL, name, slogan, site-wide description `SITE_DESCRIPTION` and business details), and the schema.org structured data (JSON-LD) builders of the public site (`structuredData.ts`, rendered by `src/components/jsonLd.tsx`); `src/lib/queries/` holds data queries, by area (`admin/`, `auth/`, `home/`).
 - `src/proxy.ts` — request proxy that guards the `/admin` and `/auth` routes.
 - `scripts/` — development scripts; `scripts/preflight.sh` is the environment preflight script.
 - `supabase/migrations/` — hand-written SQL migration files (see Database migrations); `supabase/` holds nothing else.
