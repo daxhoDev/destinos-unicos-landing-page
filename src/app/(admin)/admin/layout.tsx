@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { AdminNavbar } from "@/components/admin/AdminNavbar";
+
+// Keeps the admin pages out of search results (REQ-ADMIN-018).
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
 export default function AdminLayout({
   children,

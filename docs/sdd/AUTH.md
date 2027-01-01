@@ -4,9 +4,9 @@
 
 - **Module:** Authentication
 - **Module code:** AUTH
-- **Version:** v1.0
+- **Version:** v1.1
 - **Status:** Approved
-- **Last updated:** 2026-12-30
+- **Last updated:** 2027-01-01
 
 ## Description
 
@@ -150,6 +150,17 @@ The server action `handleLogin(prevState, formData)`:
   - **When** a request for a public path such as `/` or `/catalog` reaches the proxy
   - **Then** the proxy returns `supabaseResponse` with no redirect
 
+### REQ-AUTH-007 — Login pages kept out of search results
+
+The auth layout (`src/app/(auth)/layout.tsx`) exports `metadata` with `robots: { index: false }`, so every page of the `(auth)` route group carries a `robots` meta tag with `noindex` and search engines do not list it. `robots.txt` also asks crawlers not to visit `/auth` (REQ-CORE-006 in [CORE.md](CORE.md)).
+
+**Acceptance criteria**
+
+- **AC-AUTH-007-1**
+  - **Given** the page `/auth/login`
+  - **When** its HTML `<head>` is inspected
+  - **Then** it has a `<meta name="robots">` whose content includes `noindex`
+
 ## Implementation phases
 
 | Phase | Title | Status | REQ-IDs covered |
@@ -157,3 +168,5 @@ The server action `handleLogin(prevState, formData)`:
 | PH-AUTH-1 | Existing behaviour | Done | REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-AUTH-006 |
 
 PH-AUTH-1 records the behaviour extracted from the existing code (AGENTS.md §10.4). The requirements shown above are the target state: REQ-AUTH-001 includes the change of the environment variable names (from `SUPABASE_URL` and `SUPABASE_KEY` to `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`), which is made in PH-ADMIN-2 ([ADMIN.md](ADMIN.md)) and covered there.
+
+REQ-AUTH-007 is implemented in PH-CORE-3 ([CORE.md](CORE.md)), task `feat/seo`.

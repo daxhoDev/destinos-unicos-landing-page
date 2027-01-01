@@ -2,7 +2,7 @@
 
 # Conventions
 
-**Version:** v0.9
+**Version:** v0.12
 
 Project-wide conventions, filled in as the user decides them.
 
@@ -19,7 +19,8 @@ English ([AGENTS.md](../../AGENTS.md) §8). The product's user-facing content (U
 - **Language:** TypeScript 5 (`strict` mode), React 19.2 (TSX).
 - **Framework:** Next.js 16.1 with the App Router (`src/app/`).
 - **Styling:** Tailwind CSS v4 through PostCSS (`@tailwindcss/postcss`); design tokens are defined with `@theme` in `src/styles/globals.css`. `tailwind.config.ts` holds a `safelist`.
-- **Fonts:** loaded from Google Fonts with a CSS `@import` in `src/styles/globals.css`, not with `next/font` (see [CORE.md](CORE.md)).
+- **Fonts:** Poppins only, from Google Fonts, loaded with `next/font/google` (built into Next.js, no package installed) from the root layout, downloaded at build time and served from the site itself; no CSS `@import` of Google Fonts (see [CORE.md](CORE.md)).
+- **SEO:** page metadata through the Next.js `metadata` export; the social preview image, `robots.txt` and `sitemap.xml` through Next.js metadata files (`next/og` for the image, built into Next.js); structured data as JSON-LD scripts (see [CORE.md](CORE.md) and [SITE.md](SITE.md)).
 - **Backend services:** Supabase (`@supabase/supabase-js`, `@supabase/ssr`) for data and authentication; Cloudinary (`cloudinary`) for product images, served from `res.cloudinary.com` (allowed as a remote image host in `next.config.ts`).
 - **UI libraries:** `keen-slider` (slider).
 - **Package manager:** pnpm only (`pnpm-lock.yaml`, `pnpm-workspace.yaml`). npm, yarn and bun are not used.
@@ -33,19 +34,20 @@ English ([AGENTS.md](../../AGENTS.md) §8). The product's user-facing content (U
 ## Project structure
 
 - `src/app/` — App Router routes, split into route groups (a folder in parentheses groups routes under a shared layout without adding a URL segment):
-  - `src/app/layout.tsx` — root layout and page metadata.
+  - `src/app/layout.tsx` — root layout and site-wide page metadata.
+  - `src/app/opengraph-image.tsx`, `src/app/twitter-image.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` — Next.js metadata files: generated social preview image, `robots.txt` and `sitemap.xml`.
   - `src/app/(users)/` — public site with the shared navbar and footer; the home page (`/`) is `src/app/(users)/page.tsx`, the catalog is `src/app/(users)/catalog/`.
   - `src/app/(auth)/` — login (`/auth/login`).
   - `src/app/(admin)/` — admin panel (`/admin`), with its server actions in `src/app/(admin)/admin/actions/`.
 - `src/components/` — React components; feature subfolders `admin/`, `catalog/`, `home/`.
-- `src/lib/` — Supabase (`supabase.tsx`) and Cloudinary (`cloudinary.ts`) clients; `src/lib/queries/` holds data queries, by area (`admin/`, `auth/`, `home/`).
+- `src/lib/` — Supabase (`supabase.tsx`) and Cloudinary (`cloudinary.ts`) clients, and the site constants (`site.ts`: site URL, name and business details); `src/lib/queries/` holds data queries, by area (`admin/`, `auth/`, `home/`).
 - `src/proxy.ts` — request proxy that guards the `/admin` and `/auth` routes.
 - `scripts/` — development scripts; `scripts/preflight.sh` is the environment preflight script.
 - `supabase/migrations/` — hand-written SQL migration files (see Database migrations); `supabase/` holds nothing else.
 - `vitest.config.ts` — Vitest configuration of the app tests (see Testing); added in PH-ADMIN-3, not present yet.
 - `tests/` — tests, mirroring the source path (see Testing).
 - `.claude/skills/impeccable/`, `.claude/agents/impeccable-*.md`, `.impeccable/` — the Impeccable design tool, as installed (see Development tools).
-- `src/styles/globals.css` — global stylesheet; `src/types.d.ts` — shared types; `src/assets/` — images imported by components; `public/` — static files.
+- `src/styles/globals.css` — global stylesheet; `src/types.d.ts` — shared types; `src/assets/` — images imported by components, and `src/assets/fonts/` — the font files of the social preview image (`Poppins-Bold.ttf`, `Poppins-Regular.ttf`) with their licence (`OFL.txt`), see [CORE.md](CORE.md) REQ-CORE-005; `public/` — static files.
 
 ## Testing
 

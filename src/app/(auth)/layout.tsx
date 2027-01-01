@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Keeps the login pages out of search results (REQ-AUTH-007).
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
 export default function AuthLayout({
   children,

@@ -1,6 +1,6 @@
 # Destinos Únicos
 
-Website for original gifts and personalised experiences, with delivery in Havana, Cuba.
+Website for original gifts and personalised experiences, with delivery in Holguín, Cuba.
 
 ## Overview
 
@@ -11,6 +11,13 @@ A [Next.js](https://nextjs.org) web app, bootstrapped with [`create-next-app`](h
 - an admin panel to manage the catalog's products: create them (with an image of up to 5 MB), edit them, hide them from or show them in the public catalog, and delete them permanently together with their image.
 
 Only signed-in users whose profile has the `ADMIN` role can change products.
+
+For search engines and link sharing, the site publishes:
+- a page title and description, with the public address `https://destinos-unicos.vercel.app`;
+- a social preview image, generated with code, shown when a link is shared (e.g. on WhatsApp or Facebook);
+- `robots.txt` and `sitemap.xml`.
+
+The admin and login pages are kept out of search results.
 
 Data and authentication are served by [Supabase](https://supabase.com); product images are hosted on [Cloudinary](https://cloudinary.com). The site's content is in Spanish.
 
@@ -51,7 +58,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the home page by modifying `src/app/(users)/page.tsx`. The page auto-updates as you edit the file.
 
-The fonts (Poppins and Playfair Display) are loaded from [Google Fonts](https://fonts.google.com) by a CSS import in `src/styles/globals.css`.
+The site's font, Poppins, comes from [Google Fonts](https://fonts.google.com) through `next/font`, which downloads it during the build and serves it from the site itself, so `pnpm build` needs access to Google Fonts. The social preview image uses its own copies of Poppins Bold and Regular in [`src/assets/fonts/`](src/assets/fonts/), under the SIL Open Font License 1.1 ([`OFL.txt`](src/assets/fonts/OFL.txt)).
 
 Other scripts:
 

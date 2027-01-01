@@ -26,6 +26,11 @@ All notable changes to this project are recorded here, following the [Keep a Cha
 - 2026-12-30 · DATABASE.md v2.1 · task feat/admin-product-crud / PH-DB-1 (Done)
 - 2026-12-30 · AUTH.md → v1.0 · task feat/admin-product-crud / PH-AUTH-1, PH-ADMIN-2
 - 2027-01-01 · ADMIN.md v1.3 · task feat/admin-product-crud / PH-ADMIN-2 (Done)
+- 2027-01-01 · CORE.md → v1.0 · task feat/seo / PH-CORE-2, PH-CORE-3
+- 2027-01-01 · SITE.md → v1.0 · task feat/seo / PH-SITE-1, PH-SITE-2
+- 2027-01-01 · AUTH.md → v1.1 · task feat/seo / PH-CORE-3
+- 2027-01-01 · ADMIN.md → v1.4 · task feat/seo / PH-CORE-3
+- 2027-01-01 · CORE.md v3.0 · task feat/seo / PH-CORE-3 (Done)
 
 ### Changed
 
@@ -35,3 +40,6 @@ All notable changes to this project are recorded here, following the [Keep a Cha
 - 2026-12-30 · ADMIN.md → v1.1, CONVENTIONS.md → v0.8 · task feat/admin-product-crud / PH-ADMIN-2
 - 2026-12-30 · ADMIN.md → v1.2, CONVENTIONS.md → v0.9 · task feat/admin-product-crud / PH-ADMIN-2 · DEV-003
 - 2026-12-30 · ADMIN.md → v1.3 · task feat/admin-product-crud / PH-ADMIN-2
+- 2027-01-01 · CONVENTIONS.md → v0.10 · task feat/seo / PH-CORE-3
+- 2027-01-01 · CORE.md → v2.0, SITE.md → v1.1, CONVENTIONS.md → v0.11 · task feat/seo / PH-CORE-3 · DEV-004
+- 2027-01-01 · CORE.md → v3.0, CONVENTIONS.md → v0.12 · task feat/seo / PH-CORE-3 · DEV-005

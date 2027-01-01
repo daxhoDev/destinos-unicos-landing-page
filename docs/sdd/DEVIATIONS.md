@@ -39,3 +39,19 @@ Entry template:
 - **Reason:** the user does not want to download or install the test libraries now.
 - **Affected files:** ADMIN.md, CONVENTIONS.md, MAIN.md
 - **CHANGELOG ref:** Changed · 2026-12-30 · ADMIN.md → v1.2, CONVENTIONS.md → v0.9 · task feat/admin-product-crud / PH-ADMIN-2 · DEV-003
+
+### DEV-004 — Bold font file bundled for the social preview image; STOP 2 checked on production only
+- **Date:** 2027-01-01
+- **Spec said:** CORE.md, REQ-CORE-005 and AC-CORE-005-1, AC-CORE-005-3, PH-CORE-3 (Verification), v1.0: the preview image title is "large, bold" but uses the built-in default font of `next/og` and loads no font file; STOP 2 is checked "on a Vercel deployment". SITE.md, PH-SITE-2 (Verification), v1.0: the same.
+- **User decided:** the title uses Poppins Bold from `src/assets/fonts/Poppins-Bold.ttf`, committed with its licence `src/assets/fonts/OFL.txt`, downloaded once by the Implementer from `google/fonts` (`ofl/poppins`) and read from disk, never fetched at render time (new AC-CORE-005-4). STOP 2 is checked on the production deployment only.
+- **Reason:** the only font built into `next/og` is regular, so the approved requirement could not render a bold title; on preview deployments Next builds the preview image URLs from the preview host, so AC-CORE-004-2 fails there.
+- **Affected files:** CORE.md, SITE.md, CONVENTIONS.md, MAIN.md, README.md
+- **CHANGELOG ref:** Changed · 2027-01-01 · CORE.md → v2.0, SITE.md → v1.1, CONVENTIONS.md → v0.11 · task feat/seo / PH-CORE-3 · DEV-004
+
+### DEV-005 — Poppins Regular also bundled for the social preview image
+- **Date:** 2027-01-01
+- **Spec said:** CORE.md, REQ-CORE-005 and AC-CORE-005-1, AC-CORE-005-3, AC-CORE-005-4, PH-CORE-3, v2.0: the slogan and "Holguín, Cuba" use the built-in default font of `next/og`; the image loads exactly one font file, `Poppins-Bold.ttf`.
+- **User decided:** the slogan and "Holguín, Cuba" use Poppins Regular from `src/assets/fonts/Poppins-Regular.ttf` (same source and licence), registered as "Poppins" 400 next to Bold 700; the image loads exactly these two local font files.
+- **Reason:** the `fonts` option of `next/og` replaces the built-in font instead of adding to it, so the built-in font cannot be kept next to Poppins Bold.
+- **Affected files:** CORE.md, CONVENTIONS.md, MAIN.md
+- **CHANGELOG ref:** Changed · 2027-01-01 · CORE.md → v3.0, CONVENTIONS.md → v0.12 · task feat/seo / PH-CORE-3 · DEV-005

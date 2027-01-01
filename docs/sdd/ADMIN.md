@@ -4,7 +4,7 @@
 
 - **Module:** Admin panel
 - **Module code:** ADMIN
-- **Version:** v1.3
+- **Version:** v1.4
 - **Status:** Approved
 - **Last updated:** 2027-01-01
 
@@ -492,6 +492,17 @@ Once the row is deleted, the result is `{ success: true }` in every case: what h
   - **When** the row delete returns no error but removes no row
   - **Then** no Cloudinary call is made, no path is refreshed, and the result is an error with "No se pudo eliminar el producto"
 
+### REQ-ADMIN-018 — Admin pages kept out of search results
+
+The admin layout (`src/app/(admin)/admin/layout.tsx`) exports `metadata` with `robots: { index: false }`, so every `/admin` page carries a `robots` meta tag with `noindex` and search engines do not list it. `robots.txt` also asks crawlers not to visit `/admin` (REQ-CORE-006 in [CORE.md](CORE.md)).
+
+**Acceptance criteria**
+
+- **AC-ADMIN-018-1**
+  - **Given** an authenticated admin on any `/admin` page
+  - **When** its HTML `<head>` is inspected
+  - **Then** it has a `<meta name="robots">` whose content includes `noindex`
+
 ## Implementation phases
 
 | Phase | Title | Status | REQ-IDs covered |
@@ -512,3 +523,5 @@ PH-ADMIN-2 also changes the environment variables the Supabase clients read to `
 PH-ADMIN-2 starts after PH-DB-1 ([DATABASE.md](DATABASE.md)) is closed. It installs no dependency and adds no automated tests (DEV-003): the Reviewer checks its code against the acceptance criteria by reading it, and at its STOP 2 the user confirms that the migration of REQ-DB-003 is applied to the production project and that one real create and one real delete worked. At the close of PH-ADMIN-2 (2027-01-01) the user waived the real create and delete check: their local network could not reach Supabase or Cloudinary. The migration of REQ-DB-003 was already applied ([DATABASE.md](DATABASE.md)).
 
 PH-ADMIN-3 sets up the app test suite (Vitest, see Testing in [CONVENTIONS.md](CONVENTIONS.md)) and adds the automated tests of the acceptance criteria of the requirements PH-ADMIN-2 covers, including REQ-AUTH-001. It changes no app behaviour. It is a separate future task, started only when the user decides to install the test dependencies.
+
+REQ-ADMIN-018 is implemented in PH-CORE-3 ([CORE.md](CORE.md)), task `feat/seo`.
