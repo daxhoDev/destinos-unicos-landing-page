@@ -24,9 +24,14 @@ All notable changes to this project are recorded here, following the [Keep a Cha
 - 2026-12-30 · DATABASE.md → v1.0 · task feat/admin-product-crud / PH-DB-1
 - 2026-12-30 · CONVENTIONS.md → v0.5 · task feat/admin-product-crud / PH-DB-1, PH-ADMIN-2
 - 2026-12-30 · DATABASE.md v2.1 · task feat/admin-product-crud / PH-DB-1 (Done)
+- 2026-12-30 · AUTH.md → v1.0 · task feat/admin-product-crud / PH-AUTH-1, PH-ADMIN-2
+- 2027-01-01 · ADMIN.md v1.3 · task feat/admin-product-crud / PH-ADMIN-2 (Done)
 
 ### Changed
 
 - 2026-12-30 · TOOLING.md → v1.1 · task chore/impeccable-setup / PH-TOOL-1 · DEV-001
 - 2026-12-30 · DATABASE.md → v2.0, CONVENTIONS.md → v0.6 · task feat/admin-product-crud / PH-DB-1 · DEV-002
 - 2026-12-30 · DATABASE.md → v2.1, CONVENTIONS.md → v0.7 · task feat/admin-product-crud / PH-DB-1
+- 2026-12-30 · ADMIN.md → v1.1, CONVENTIONS.md → v0.8 · task feat/admin-product-crud / PH-ADMIN-2
+- 2026-12-30 · ADMIN.md → v1.2, CONVENTIONS.md → v0.9 · task feat/admin-product-crud / PH-ADMIN-2 · DEV-003
+- 2026-12-30 · ADMIN.md → v1.3 · task feat/admin-product-crud / PH-ADMIN-2

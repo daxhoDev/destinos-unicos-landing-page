@@ -2,30 +2,27 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Gift } from "@/types";
 import {
   updateProductAction,
   toggleProductAction,
 } from "@/app/(admin)/admin/actions/products";
-import Image from "next/image";
+import { AdminGift } from "@/lib/queries/admin/types";
+import {
+  ProductFields,
+  ProductFieldValues,
+  buildProductFormData,
+} from "./ProductFields";
 
-const CATEGORY_OPTIONS: { value: Gift["category"]; label: string }[] = [
-  { value: "ROMANTIC", label: "Romántico" },
-  { value: "SPECIAL_DATE", label: "Fecha Especial" },
-  { value: "BIRTHDAY", label: "Cumpleaños" },
-];
-
-export function ProductForm({ gift }: { gift: Gift }) {
+export function ProductForm({ gift }: { gift: AdminGift }) {
   const router = useRouter();
-  const [name, setName] = useState(gift.name);
-  const [description, setDescription] = useState(gift.description);
-  const [category, setCategory] = useState<Gift["category"]>(gift.category);
-  const [price, setPrice] = useState(gift.price.toString());
+  const [values, setValues] = useState<ProductFieldValues>({
+    name: gift.name,
+    description: gift.description,
+    category: gift.category,
+    price: gift.price.toString(),
+  });
   const [isActive, setIsActive] = useState(gift.is_active);
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(
-    gift.imageUrl || null,
-  );
   const [saving, setSaving] = useState(false);
   const [toggling, setToggling] = useState(false);
   const [message, setMessage] = useState<{
@@ -38,20 +35,17 @@ export function ProductForm({ gift }: { gift: Gift }) {
     setSaving(true);
     setMessage(null);
 
-    const formData = new FormData();
-    formData.append("name", name);
-    formData.append("description", description);
-    formData.append("category", category);
-    formData.append("price", price);
-    if (imageFile) {
-      formData.append("image", imageFile);
-    }
-
-    const result = await updateProductAction(gift.id, formData);
+    const result = await updateProductAction(
+      gift.id,
+      buildProductFormData(values, imageFile),
+    );
 
     setSaving(false);
 
     if (result.success) {
+      // The uploaded file is now the product's image: a later save must not
+      // upload it again. The preview falls back to the refreshed image URL.
+      setImageFile(null);
       setMessage({
         type: "success",
         text: "Producto actualizado correctamente",
@@ -140,114 +134,15 @@ export function ProductForm({ gift }: { gift: Gift }) {
 
       {/* Edit form */}
       <form onSubmit={handleSave} className="space-y-5">
-        {/* Name */}
-        <div>
-          <label
-            htmlFor="product-name"
-            className="block text-sm font-medium text-gray-700 mb-1.5"
-          >
-            Nombre del producto
-          </label>
-          <input
-            id="product-name"
-            type="text"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200"
-          />
-        </div>
-
-        {/* Description */}
-        <div>
-          <label
-            htmlFor="product-description"
-            className="block text-sm font-medium text-gray-700 mb-1.5"
-          >
-            Descripción
-          </label>
-          <textarea
-            id="product-description"
-            required
-            rows={4}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200 resize-none"
-          />
-        </div>
-
-        {/* Image */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">
-            Imagen del producto
-          </label>
-          {imagePreview && (
-            <div className="mb-3">
-              <Image
-                src={imagePreview}
-                alt="Vista previa"
-                width={100}
-                height={100}
-                className="w-32 h-32 object-cover rounded-xl border border-gray-200 shadow-sm"
-              />
-            </div>
-          )}
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) {
-                setImageFile(file);
-                setImagePreview(URL.createObjectURL(file));
-              }
-            }}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-blue/10 file:text-brand-blue hover:file:bg-brand-blue/20 cursor-pointer"
-          />
-        </div>
-
-        {/* Category + Price row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label
-              htmlFor="product-category"
-              className="block text-sm font-medium text-gray-700 mb-1.5"
-            >
-              Categoría
-            </label>
-            <select
-              id="product-category"
-              value={category}
-              onChange={(e) => setCategory(e.target.value as Gift["category"])}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200"
-            >
-              {CATEGORY_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="product-price"
-              className="block text-sm font-medium text-gray-700 mb-1.5"
-            >
-              Precio (CUP)
-            </label>
-            <input
-              id="product-price"
-              type="number"
-              required
-              min="0"
-              step="100"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200"
-            />
-          </div>
-        </div>
+        <ProductFields
+          idPrefix="product"
+          values={values}
+          onChange={(patch) => setValues((prev) => ({ ...prev, ...patch }))}
+          imageFile={imageFile}
+          onImageSelect={setImageFile}
+          currentImageUrl={gift.imageUrl}
+          imageRequired={false}
+        />
 
         {/* Actions */}
         <div className="flex items-center gap-3 pt-2">

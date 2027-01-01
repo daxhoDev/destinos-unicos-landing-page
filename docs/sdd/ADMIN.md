@@ -4,9 +4,9 @@
 
 - **Module:** Admin panel
 - **Module code:** ADMIN
-- **Version:** v1.0
+- **Version:** v1.3
 - **Status:** Approved
-- **Last updated:** 2026-12-30
+- **Last updated:** 2027-01-01
 
 ## Description
 
@@ -148,7 +148,7 @@ Submitting the edit form calls the server action `updateProductAction(id, formDa
 2. validates the data (REQ-ADMIN-011, with the image optional);
 3. if a new image file was sent, uploads it to the Cloudinary folder `destinos-unicos/gifts`. If the upload fails, it returns the error "Error al subir la imagen" and saves nothing;
 4. reads the product's current `image_public_id`;
-5. updates the row's `name`, `description`, `category` and `price` and, when an image was uploaded, its `image_url` and `image_public_id`. If the update fails, it deletes the image just uploaded (if any) and returns the database error message;
+5. updates the row's `name`, `description`, `category` and `price` and, when an image was uploaded, its `image_url` and `image_public_id`. If the update fails, it deletes the image just uploaded (if any) and returns the database error message. If the update returns no error but changes no row (the product no longer exists, or the database's access rules block the write), it is also a failure: it deletes the image just uploaded (if any), does not delete the previous image, refreshes nothing and returns the error "No se pudo guardar el producto";
 6. if the update replaced the image and the previous `image_public_id` was not NULL, deletes the previous image from Cloudinary. If that delete fails, the failure is only logged on the server and the result is still a success;
 7. refreshes `/admin/products`, `/admin/products/{id}`, `/` and `/catalog`.
 
@@ -184,10 +184,18 @@ On success the form shows "Producto actualizado correctamente" and refreshes the
   - **Given** the edit form
   - **When** the save succeeds, or fails with an error message
   - **Then** the form shows "Producto actualizado correctamente", or the error message
+- **AC-ADMIN-007-8**
+  - **Given** valid data with a new image that uploads with public ID `N`, and a product whose `image_public_id` is `destinos-unicos/gifts/old`
+  - **When** the row update returns no error but changes no row
+  - **Then** `N` is deleted from Cloudinary, `destinos-unicos/gifts/old` is not deleted, no path is refreshed, and the result is an error with "No se pudo guardar el producto"
+- **AC-ADMIN-007-9**
+  - **Given** valid data with no new image
+  - **When** the row update returns no error but changes no row
+  - **Then** no Cloudinary call is made and the result is an error with "No se pudo guardar el producto"
 
 ### REQ-ADMIN-008 — Enable and disable a product
 
-The edit page's status banner shows "Producto activo" with "Visible para los clientes en el catálogo", or "Producto inactivo" with "Oculto del catálogo público". Its button reads "Deshabilitar" for an active product and "Habilitar" for an inactive one, and "Procesando…" while running. The button calls the server action `toggleProductAction(id, is_active)`, which checks authorization (REQ-ADMIN-010), sets `is_active` to the given value and refreshes `/admin/products`, `/admin/products/{id}`, `/` and `/catalog`. On success the banner switches state and the page shows "Producto habilitado" or "Producto deshabilitado"; on error it shows the returned error message.
+The edit page's status banner shows "Producto activo" with "Visible para los clientes en el catálogo", or "Producto inactivo" with "Oculto del catálogo público". Its button reads "Deshabilitar" for an active product and "Habilitar" for an inactive one, and "Procesando…" while running. The button calls the server action `toggleProductAction(id, is_active)`, which checks authorization (REQ-ADMIN-010), sets `is_active` to the given value and refreshes `/admin/products`, `/admin/products/{id}`, `/` and `/catalog`. If the update fails, it returns the database error message; if it returns no error but changes no row (the product no longer exists, or the database's access rules block the write), it refreshes nothing and returns the error "No se pudo cambiar el estado del producto". On success the banner switches state and the page shows "Producto habilitado" or "Producto deshabilitado"; on error it shows the returned error message.
 
 **Acceptance criteria**
 
@@ -203,6 +211,10 @@ The edit page's status banner shows "Producto activo" with "Visible para los cli
   - **Given** the toggle
   - **When** the database update fails
   - **Then** the status does not change and the error message is shown
+- **AC-ADMIN-008-4**
+  - **Given** the toggle
+  - **When** the database update returns no error but changes no row
+  - **Then** no path is refreshed, the result is an error with "No se pudo cambiar el estado del producto", the banner does not change and that message is shown
 
 ### REQ-ADMIN-009 — Cloudinary helpers
 
@@ -440,7 +452,7 @@ The dialog has `role="alertdialog"`, `aria-modal="true"` and is labelled by its 
 The server action `deleteProductAction(id)` permanently deletes a product, in this order:
 1. checks authorization (REQ-ADMIN-010);
 2. reads the product's `image_url` and `image_public_id`. If there is no such product, it returns "El producto no existe";
-3. deletes the row. If that fails, it returns the database error message, and the image is not touched;
+3. deletes the row. If that fails, it returns the database error message, and the image is not touched. If the delete returns no error but removes no row (the product was removed in the meantime, or the database's access rules block the delete), it is also a failure: the image is not touched, nothing is refreshed, and it returns the error "No se pudo eliminar el producto";
 4. after the row is deleted:
    - if `image_public_id` is not NULL, it deletes that image from Cloudinary. If that fails, the failure is logged on the server;
    - if `image_public_id` is NULL but `image_url` is not, the image is left in place and a warning is logged on the server;
@@ -475,13 +487,18 @@ Once the row is deleted, the result is `{ success: true }` in every case: what h
   - **Given** an id with no product
   - **When** `deleteProductAction` runs
   - **Then** it returns the error "El producto no existe" and makes no delete
+- **AC-ADMIN-017-7**
+  - **Given** a product with `image_public_id` `P`
+  - **When** the row delete returns no error but removes no row
+  - **Then** no Cloudinary call is made, no path is refreshed, and the result is an error with "No se pudo eliminar el producto"
 
 ## Implementation phases
 
 | Phase | Title | Status | REQ-IDs covered |
 |---|---|---|---|
 | PH-ADMIN-1 | Existing behaviour | Done | REQ-ADMIN-001, REQ-ADMIN-002, REQ-ADMIN-003, REQ-ADMIN-004, REQ-ADMIN-005, REQ-ADMIN-006, REQ-ADMIN-007, REQ-ADMIN-008, REQ-ADMIN-009 |
-| PH-ADMIN-2 | Product create and delete | Planned | REQ-ADMIN-004, REQ-ADMIN-005, REQ-ADMIN-006, REQ-ADMIN-007, REQ-ADMIN-008, REQ-ADMIN-010, REQ-ADMIN-011, REQ-ADMIN-012, REQ-ADMIN-013, REQ-ADMIN-014, REQ-ADMIN-015, REQ-ADMIN-016, REQ-ADMIN-017 |
+| PH-ADMIN-2 | Product create and delete | Done | REQ-ADMIN-004, REQ-ADMIN-005, REQ-ADMIN-006, REQ-ADMIN-007, REQ-ADMIN-008, REQ-ADMIN-010, REQ-ADMIN-011, REQ-ADMIN-012, REQ-ADMIN-013, REQ-ADMIN-014, REQ-ADMIN-015, REQ-ADMIN-016, REQ-ADMIN-017, REQ-AUTH-001 |
+| PH-ADMIN-3 | App test suite | Planned | REQ-ADMIN-004, REQ-ADMIN-005, REQ-ADMIN-006, REQ-ADMIN-007, REQ-ADMIN-008, REQ-ADMIN-010, REQ-ADMIN-011, REQ-ADMIN-012, REQ-ADMIN-013, REQ-ADMIN-014, REQ-ADMIN-015, REQ-ADMIN-016, REQ-ADMIN-017, REQ-AUTH-001 |
 
 PH-ADMIN-1 records the behaviour extracted from the existing code (AGENTS.md §10.4). The requirements shown above are the target state: REQ-ADMIN-004 to REQ-ADMIN-008 include the changes PH-ADMIN-2 makes to them, namely:
 - the "Nuevo producto" button and list messages (004);
@@ -490,4 +507,8 @@ PH-ADMIN-1 records the behaviour extracted from the existing code (AGENTS.md §1
 - authorization, validation, `image_public_id` and cleanup of the old image (007);
 - authorization (008).
 
-PH-ADMIN-2 also sets up the app test suite (Vitest, see Testing in [CONVENTIONS.md](CONVENTIONS.md)). It starts after PH-DB-1 ([DATABASE.md](DATABASE.md)) is closed. At its STOP 2, the user confirms that the migration of REQ-DB-003 is applied to the production project and that one real create and one real delete worked.
+PH-ADMIN-2 also changes the environment variables the Supabase clients read to `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (REQ-AUTH-001 in [AUTH.md](AUTH.md)), so the app connects with the names the project's `.env` defines.
+
+PH-ADMIN-2 starts after PH-DB-1 ([DATABASE.md](DATABASE.md)) is closed. It installs no dependency and adds no automated tests (DEV-003): the Reviewer checks its code against the acceptance criteria by reading it, and at its STOP 2 the user confirms that the migration of REQ-DB-003 is applied to the production project and that one real create and one real delete worked. At the close of PH-ADMIN-2 (2027-01-01) the user waived the real create and delete check: their local network could not reach Supabase or Cloudinary. The migration of REQ-DB-003 was already applied ([DATABASE.md](DATABASE.md)).
+
+PH-ADMIN-3 sets up the app test suite (Vitest, see Testing in [CONVENTIONS.md](CONVENTIONS.md)) and adds the automated tests of the acceptance criteria of the requirements PH-ADMIN-2 covers, including REQ-AUTH-001. It changes no app behaviour. It is a separate future task, started only when the user decides to install the test dependencies.

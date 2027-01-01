@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGiftById } from "@/lib/queries/admin/getGiftById";
 import { ProductForm } from "@/components/admin/ProductForm";
+import { DeleteProductButton } from "@/components/admin/DeleteProductButton";
 
 export default async function ProductEditPage({
   params,
@@ -70,6 +71,11 @@ export default async function ProductEditPage({
       {/* Form card */}
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8 max-w-2xl">
         <ProductForm gift={gift} />
+      </div>
+
+      {/* Danger zone */}
+      <div className="bg-white rounded-2xl border border-red-200 shadow-sm p-6 sm:p-8 max-w-2xl flex justify-end">
+        <DeleteProductButton product={{ id: gift.id, name: gift.name }} />
       </div>
     </div>
   );

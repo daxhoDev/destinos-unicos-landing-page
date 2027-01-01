@@ -1,5 +1,5 @@
 import { createSupabaseServer } from "@/lib/supabase";
-import { Gift } from "@/types";
+import { AdminGift } from "./types";
 
 /** Fetches ALL gifts including inactive ones (for admin use) */
 export async function getAllGifts() {
@@ -21,8 +21,9 @@ export async function getAllGifts() {
     category: gift.category,
     price: gift.price,
     imageUrl: gift.image_url,
+    imagePublicId: gift.image_public_id,
     is_active: gift.is_active,
   }));
 
-  return serializedData as Gift[];
+  return serializedData as AdminGift[];
 }

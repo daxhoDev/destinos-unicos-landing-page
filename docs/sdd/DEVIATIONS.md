@@ -31,3 +31,11 @@ Entry template:
 - **Reason:** the user prefers an approach that needs no download or install.
 - **Affected files:** DATABASE.md, CONVENTIONS.md, MAIN.md, AGENTS.md, .claude/agents/implementer.md, .claude/agents/reviewer.md
 - **CHANGELOG ref:** Changed · 2026-12-30 · DATABASE.md → v2.0, CONVENTIONS.md → v0.6 · task feat/admin-product-crud / PH-DB-1 · DEV-002
+
+### DEV-003 — App test suite (Vitest) moved out of PH-ADMIN-2 to PH-ADMIN-3
+- **Date:** 2026-12-30
+- **Spec said:** ADMIN.md, Implementation phases (PH-ADMIN-2 "also sets up the app test suite"), v1.1; CONVENTIONS.md v0.8 (Project structure `vitest.config.ts`; Testing: app suite introduced in PH-ADMIN-2, `pnpm test` running `vitest run`, app suite setup and isolation, including the tests of `src/lib/supabase.tsx`): PH-ADMIN-2 installed Vitest and its test libraries, and the Reviewer tested the acceptance criteria of PH-ADMIN-2's requirements (REQ-ADMIN-004 to 008, 010 to 017 and REQ-AUTH-001 of AUTH.md v1.0) with automated app tests.
+- **User decided:** no library is downloaded or installed now. PH-ADMIN-2 closes without the app test suite: `package.json`, the lockfile and the test script are unchanged and there is no Vitest configuration. The Reviewer checks PH-ADMIN-2's code against the acceptance criteria without automated tests, and the user confirms a real create and a real delete at STOP 2. The Vitest setup and the app tests move to a new phase, PH-ADMIN-3 (Planned), taken up as a future task when the user decides to install.
+- **Reason:** the user does not want to download or install the test libraries now.
+- **Affected files:** ADMIN.md, CONVENTIONS.md, MAIN.md
+- **CHANGELOG ref:** Changed · 2026-12-30 · ADMIN.md → v1.2, CONVENTIONS.md → v0.9 · task feat/admin-product-crud / PH-ADMIN-2 · DEV-003

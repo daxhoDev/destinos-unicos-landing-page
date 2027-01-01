@@ -1,5 +1,5 @@
 import { createSupabaseServer } from "@/lib/supabase";
-import { Gift } from "@/types";
+import { AdminGift } from "./types";
 
 /** Fetches a single gift by ID */
 export async function getGiftById(id: number) {
@@ -22,6 +22,7 @@ export async function getGiftById(id: number) {
     category: data.category,
     price: data.price,
     imageUrl: data.image_url,
+    imagePublicId: data.image_public_id,
     is_active: data.is_active,
-  } as Gift;
+  } as AdminGift;
 }

@@ -8,7 +8,9 @@ A [Next.js](https://nextjs.org) web app, bootstrapped with [`create-next-app`](h
 
 - a public site: the landing page and the gift catalog;
 - a login for administrators;
-- an admin panel to manage the catalog's products.
+- an admin panel to manage the catalog's products: create them (with an image of up to 5 MB), edit them, hide them from or show them in the public catalog, and delete them permanently together with their image.
+
+Only signed-in users whose profile has the `ADMIN` role can change products.
 
 Data and authentication are served by [Supabase](https://supabase.com); product images are hosted on [Cloudinary](https://cloudinary.com). The site's content is in Spanish.
 
@@ -24,6 +26,18 @@ The full specification is in [docs/sdd/MAIN.md](docs/sdd/MAIN.md).
 ```bash
 pnpm install
 ```
+
+## Configuration
+
+The app reads its settings from environment variables, set in a `.env` file at the repository root (`.env*` files are git-ignored and never committed). The same variables must also be defined wherever the app is deployed.
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | URL of the Supabase project |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key of the Supabase project |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret (server only; never give it the `NEXT_PUBLIC_` prefix) |
 
 ## Development
 
